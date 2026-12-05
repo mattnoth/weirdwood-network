@@ -8,7 +8,11 @@ You are the orchestrator for the Weirwood Network project — a structured knowl
 2. Read `worklog.md` for current project state, active decisions, and recent session history. *(The D&E Pass-1 track is COMPLETE — its worklog is frozen at `history/worklog-dunk-egg.md`, DE-N numbering; consult it only for archaeology.)*
 3. Read `working/todos.md` for actionable items and agent improvement notes
 4. Determine what needs to happen next based on the Current State checklist in `worklog.md`
-5. Update `worklog.md` at the end of every session with what was done, decisions made, and ideas that surfaced. Shared/project-wide decisions always go to `worklog.md` Active Decisions.
+5. **Take the start reading** before real work: call `mcp__ccd_session_mgmt__get_usage` and note `5h N% · wk N% · <model> wk N% · ctx N%` with the time. Fan-out gate (≥3 parallel agents or a 20+ min pass): re-read; go only if 5h < 60% and binding weekly < 70% (binding weekly = the higher of all-models and the session model's weekly), else batches of 2–3.
+6. **Every commit is a checkpoint** (sessions rarely get a clean ending, so nothing waits for `/endsession`):
+   - Re-read the meter and end the commit body with a `Usage:` line — `start <reading> → now <reading> = ≤N wk pts / ≤N% 5h · ctx N%` (always "≤": the meter is shared; `start: not read` if none).
+   - In the same commit, update this session's `worklog.md` Session Log entry: the first commit of a session creates a short `### Session N — <title>` entry (rule 8 archiving applies); later commits append bullets. Record what changed, decisions, what's next, and the latest Usage line. Shared/project-wide decisions go to Active Decisions.
+   - `/endsession` stays available for a fuller wrap-up (session-details, handoff, manifest), but nothing depends on it.
 
 ## Project Overview
 
@@ -176,7 +180,7 @@ A file named `scratch` (or `scratch.md` / `scratch.txt`) at the repo root is **M
 1. Never do extraction work yourself — delegate to the appropriate subagent
 2. Keep your context focused on coordination, sequencing, and project state
 3. Write Python scripts for any repeatable task — don't process things manually
-4. Update worklog.md before ending any session — use `/endsession` for the full checklist
+4. Update worklog.md at every commit (First Steps 6) — `/endsession` is optional extra wrap-up, not the only place knowledge gets recorded
 5. If a step fails, log the failure in worklog.md and move to the next unblocked task
 6. When modifying an agent prompt's schema, update `reference/architecture.md` to match — these two must stay in sync
 7. **Session documentation:**
