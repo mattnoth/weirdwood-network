@@ -16,9 +16,11 @@ If an argument is given, find the matching continue prompt file in `progress/con
 ## Execution
 
 Once a continue prompt is selected:
-1. Read the full continue prompt file
+0. **Read the continue prompt file in full** (its **Usage (est)** line is needed in step 1).
+1. **Read the meter (start reading).** Call `mcp__ccd_session_mgmt__get_usage` and echo one line: `5h N% · wk N% · <model> wk N% · ctx N%` with the time. Also write that line into the session's draft worklog entry or a scratch file — chat context alone can be lost to auto-compact; `/endsession` needs it for the result line. **Binding weekly** = the higher of weekly all-models and the session model's weekly at read time. Compare with the prompt's **Usage (est)** line: if the estimate would push the binding window over its gate, or 5h ≥ 60% / binding weekly ≥ 70% already, say so before starting — Matt decides; never silently defer or downsize. If no one is there to answer (unattended run), do not start graph-mutating or fan-out work: write a checkpoint saying which gate failed and stop. If the prompt has no usage line, note "not estimated" and proceed.
 2. Run the normal session startup steps from CLAUDE.md (read architecture.md, worklog.md, todos.md)
 3. Execute the work described in the continue prompt
-4. When done, follow the `/endsession` checklist
+4. **Before any fan-out (≥3 parallel subagents) or any pass over ~20 min, re-read the meter.** Fan out only if 5h < 60% and the binding weekly window < 70%; otherwise run sequentially in batches of 2–3, say so in chat (one line: which gate, what reading), and re-read between waves. On each re-read, also compare usage so far (from the start reading) against the prompt's "stop & checkpoint at N pts" ceiling, if it has one: at or over it, checkpoint and stop. At ~70% context, write the checkpoint/handoff before auto-compact (92%), not after.
+5. When done, follow the `/endsession` checklist
 
 Argument: $ARGUMENTS

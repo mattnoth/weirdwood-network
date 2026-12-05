@@ -36,7 +36,7 @@ After reading both, report:
 Then wait for my questions.
 ```
 
-The user copies this output and pastes it as the first message in a fresh Opus 4.7 Claude Code session. (Or, if this command is run inside the watcher's own intended session, just follow the kickoff directly.)
+The user copies this output and pastes it as the first message in a fresh Claude Code session on the strongest current model. (Or, if this command is run inside the watcher's own intended session, just follow the kickoff directly.)
 
 ## Hard rules for this command
 

@@ -2,6 +2,12 @@ Run the end-of-session checklist for the Weirwood Network project. Do each step 
 
 0. **Harvest queue check (do this FIRST, before the worklog entry) — AUTOMATIC, no Matt prompt needed.** Count open rows: `grep -c '^| open ' working/harvest-queue.md`. **If ≥ ~30 open rows, you MUST either (a) DRAIN it this session** (route rows → disjoint node-dirs → parallel Sonnet attachers → fresh-verify a sample → flip to `done`; the S152/S139 machine) **OR (b) stage a dedicated harvest-drain as the live continue prompt for the NEXT session.** Never just let it grow — Matt should not have to notice the balloon himself (this rule exists because S153–S156 silently let it reach 120). Enrichment dips ALWAYS land ~25–40 new rows, so this trips roughly every dip. Record the open-row count + what you did in the worklog entry. (Drain machinery + history: `working/arc-enrichment-backlog.md` harvest section; memory `feedback_harvest_queue`.)
 
+0b. **Read the meter (end reading) — AUTOMATIC.** Call `mcp__ccd_session_mgmt__get_usage`. Build the **result form** of the usage line (convention: `progress/continue-prompts/README.md` "Usage line") from the start reading taken at `/continue` step 1 or a handoff's first action (check the draft worklog/scratch if it's gone from context; `start: not read` if none) and this end reading:
+   ```
+   **Usage:** start 5h 6% · wk 30% · Fable 43% (2026-12-05 17:52) → end 5h 14% · wk 31% · Fable 45% (19:40) = ≤1 wk pt / ≤2 Fable pts / ≤8% 5h (shared meter: upper bound) · est was 1.5 → ratio ≤0.7 · ctx peak 48%
+   ```
+   Always "≤" (the meter is shared with other sessions); never estimate a missing reading. A window that reset mid-session can't be differenced — write `<window> reset mid-session` (e.g. `5h reset mid-session`) instead of a number. With no plan estimate, write `est: none` instead of the ratio. This line goes last in the step-2 worklog entry.
+
 1. **Write session detail file (only if warranted)** — Session-details files are **as-needed**, not every session. Write `history/session-details/session-NNN.md` ONLY IF the session contains: design discussion, architecture decisions, novel problem-solving, an incident worth a postmortem, or substantial reasoning that doesn't fit in a worklog entry. Pure-execution sessions (extraction waves, batch operations, hygiene/cleanup) skip this step — the worklog entry is sufficient. When you do write one, it's the **human-facing** full narrative: what was explored, what was tried, what was rejected, coverage numbers, reasoning. Not for agents.
 
 2. **Update your track's worklog** — **Graph/meta sessions** → `worklog.md` (global `### Session N`). **D&E Pass-1 sessions** → `worklog-dunk-egg.md` (`### Session DE-N`); a D&E session does NOT touch the `worklog.md` Session Log (only update `worklog.md` if you changed **shared** state — e.g. a project-wide Active Decision, which always lives there). Add a **concise** session log entry (~20-30 lines max) to the Session Log section. This is **agent-facing** — future sessions load this file, so keep it tight. Format:
@@ -12,11 +18,13 @@ Run the end-of-session checklist for the Weirwood Network project. Do each step 
    **Changes made:** (bullet list of files changed and what changed — facts, not narrative)
    **Decisions:** (one paragraph of key decisions, compressed)
    **What's next:** (bullet list of next actions, with continue prompt paths if they exist)
+   **Usage:** (the result line from step 0b)
    ```
 
    Also update the Current State checkboxes and Extraction Pipeline checklist if any items were completed or status changed.
 
 3. **Manage continue prompts** — *Keep the LIVE directory small (only genuinely active tracks). Done/stale prompts are ARCHIVED, never deleted — "keep everything" applies, just organized.*
+   - **Usage line:** every new or refreshed prompt carries the **plan form** of the usage line directly under its "Recommended model" line (format + rules: `progress/continue-prompts/README.md` "Usage line"), estimated from the nearest calibrated kind of work in past worklog result lines; with no prior actual, write `not estimated (n=0)`. Mirror its first two numbers into the manifest's **Usage est** column.
    - **Create** new ones ONLY for genuinely mid-flight tracks. Write to `progress/continue-prompts/{date}-{short-description}.md` with enough context for a fresh agent to pick up the work. **Lead the prompt's H1 title with the next session number** — `# SESSION <N+1> — <title>` (N = the session you just wrote this endsession), and add a `> **This is Session <N+1>.** Stamp your worklog entry `### Session <N+1>` at endsession.` line right under it. (This matches the `# SESSION <N+1>` stamp inside the handoff block in step 9. It's primarily so the fired session knows its own number for the worklog stamp — chat auto-titling from prompt content is unreliable, treat the title as a bonus, not the goal.) Reference the path from the worklog entry's "What's next" section. **Also link it from todos.md** — add a `→ continue:` line under the relevant todo item so `/continue` can find it by priority. **One prompt per track** — never leave two prompts covering the same work; supersede/merge instead (Matt: "I don't want to keep two continue prompts saved for later").
    - **Archive** (do NOT delete) any continue prompt that was completed OR superseded this session: `git mv progress/continue-prompts/<file> progress/continue-prompts/archive/`. Remove its `→ continue:` line from todos (and check the todo item if fully done). The live `progress/continue-prompts/` dir holds only LIVE + HALTED-gated tracks; everything done/stale lives in `archive/`, organized.
    - **Contradiction check:** if any surviving LIVE prompt's project-state claims contradict `worklog.md` (CLAUDE.md rule #9), fix the prompt or archive it — never leave a stale/contradictory prompt in the live set (this session's arc-wave1 vs worklog ordering was exactly this failure).
@@ -55,7 +63,7 @@ Run the end-of-session checklist for the Weirwood Network project. Do each step 
    ```
    # SESSION <N+1>
    ━━━ HANDOFF — WATCHER (window 1) ━━━
-   Model: Opus 4.7
+   Model: {strongest current model} — watcher is reasoning-heavy
    In a fresh Claude Code session, type:
        /watcher <mission-substring>
    …then paste the kickoff it emits as your first message.
@@ -66,7 +74,7 @@ Run the end-of-session checklist for the Weirwood Network project. Do each step 
    ━━━
 
    ━━━ HANDOFF — WORKERS (windows 2-N) ━━━
-   Model: Sonnet 4.6 (Haiku 4.5 if mission explicitly OKs simpler tasks)
+   Model: {mid-tier current model} ({cheapest current model} if mission explicitly OKs simpler tasks)
    For each worker slug in the mission's wave, open a fresh Claude Code session and type:
        /worker <mission-substring> <worker-slug>
    …then paste the kickoff it emits as your first message. One worker per session.
@@ -83,9 +91,11 @@ Run the end-of-session checklist for the Weirwood Network project. Do each step 
    ```
    # SESSION <N+1>
    ━━━ HANDOFF — SINGLE-SESSION TASK ━━━
-   Model: {Sonnet 4.6 | Haiku 4.5 | Opus 4.7} — {one-line reason}
+   Model: {model family — Haiku | Sonnet | Opus | Fable; name a version only if the task depends on it} — {one-line reason}
+   Usage (est): {plan-form usage line, or "not estimated (n=0)"}
    In a fresh Claude Code session, paste:
    ---
+   First action: call get_usage, echo the start line (5h · wk · model wk · ctx, with time) and save it to the draft worklog entry; before any fan-out (≥3 agents) or 20+ min pass, re-read and proceed only if 5h < 60% and binding weekly < 70% (per .claude/commands/continue.md step 4).
    {self-contained task description: goal, steps, scripts to run, success criteria, what to write to worklog/todos at the end}
    ---
 
@@ -109,7 +119,7 @@ Run the end-of-session checklist for the Weirwood Network project. Do each step 
 10. **Commit and push** — Stage THIS session's work and commit to `main` (the project's established convention — every prior endsession committed directly to main), then `git push`.
     - Stage explicitly by path — do NOT blanket `git add -A`. Include the files you created/modified this session (graph edges + backups, scripts, tests, docs, worklog **or `worklog-dunk-egg.md`** for your track, todos, continue prompts, session-details, worklog-archives). EXCLUDE pre-existing/stray untracked files you did not create, and NEVER add the gitignored `scratch` / `scr` files. **Parallel-track safety:** if another track is mid-flight in the same working tree (uncommitted files you didn't create — e.g. another session's `graph/` writes), stage ONLY your own files by explicit path; never `git add -A`.
     - Commit message: a one-line `SNN: <summary>` subject + a short bullet body of what changed. End with the required trailer:
-      `Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>`
+      the Co-Authored-By trailer the harness supplies for the current model (never copy a model name from an older commit)
     - `git push`. Report the pushed commit hash + branch.
     - If anything is uncommittable or you're unsure whether a stray file should be included, stage what's clearly yours, commit that, and flag the leftover rather than guessing.
     - (Memory entries under `~/.claude/.../memory/` live outside the repo and are not committed — that's expected.)

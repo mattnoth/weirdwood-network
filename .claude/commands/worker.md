@@ -20,7 +20,7 @@ Example: `/worker collision free-folk`
 3. Verify the worker-slug appears in the mission file's worker assignment list. If not, warn the user (but proceed — sometimes mission scope expands).
 4. Output the worker kickoff prompt with **`<SLUG>` substituted for the worker-slug argument**.
 5. Remind the user:
-   - Paste this into a fresh Sonnet 4.6 session (Haiku 4.5 also viable for simpler worker tasks; mission file specifies).
+   - Paste this into a fresh session on the mid-tier current model (the cheapest model also viable for simpler worker tasks; mission file specifies).
    - One worker per session — don't multiplex.
    - The worker writes to `working/missions/<mission-slug>/worker-<worker-slug>/`.
 
