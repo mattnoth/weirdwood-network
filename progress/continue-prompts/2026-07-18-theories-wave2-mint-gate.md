@@ -2,8 +2,8 @@
 
 > **This is Session 223** (S222 = the D&E integration+deploy session, 2026-07-19). Stamp your worklog entry `### Session 223` at endsession.
 > **CHECK FIRST (rule 9):** grep `^### Session` in `worklog.md` — S220/S221 were claimed by the S219-era parallel windows (theory-toggle, and one more per Matt); if 223 is also taken, take the next free number and note it.
-> **Recommended model: Fable** — mint-gate adjudication with Matt (wave-1 precedent, S218).
-> **Usage (est):** not estimated (n=0) · binds: Fable weekly (read it — it ran ahead of all-models on 2026-12-05) · gate: `get_usage` at start; mint only if 5h < 60% and Fable-wk < 70% · calibration: mint-gate (n=0). Write the result form in the worklog entry.
+> **Recommended model: Opus** — mint-gate adjudication with Matt (wave-1 ran on Fable, S218; Fable only with Matt's explicit OK).
+> **Usage (est):** not estimated (n=0) · binds: binding weekly (the higher of all-models and the session model's weekly) · gate: `get_usage` at start; mint only if 5h < 60% and binding weekly < 70% · calibration: mint-gate (n=0). Write the result form in the worklog entry.
 > **This is a GRAPH-MUTATING session if Matt says go — never run alongside another graph-mutating window.**
 
 ## What this session is

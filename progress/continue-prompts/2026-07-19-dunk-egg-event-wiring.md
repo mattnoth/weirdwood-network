@@ -3,7 +3,7 @@
 > **This is Session 223** — unless the theories wave-2 mint-gate fired first; **CHECK (rule 9):**
 > grep `^### Session` in `worklog.md` and take the next free number (this prompt and the mint-gate
 > prompt are BOTH stamped 223; whichever fires second becomes 224 — note it in your entry).
-> **Recommended model: Fable or Opus orchestrator, Sonnet proposers + Haiku fresh-verifiers**
+> **Recommended model: Opus orchestrator (Fable only with Matt's explicit OK), Sonnet proposers + Haiku fresh-verifiers**
 > (the S204 causal-spine pattern). **GRAPH-MUTATING — never run alongside another graph-mutating window.**
 > **Usage (est):** not estimated (n=0) — the first metered Track · binds: binding weekly (the higher of all-models and the orchestrator model's weekly at read time) · gate: `get_usage` before each proposer/verifier fan-out; fan out only if 5h < 60% and binding weekly < 70%, else go sequential in batches of 2–3 and re-read between waves · calibration: enrichment-dip. Write the result form in the worklog entry.
 

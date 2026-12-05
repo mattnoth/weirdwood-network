@@ -91,7 +91,7 @@ Run the end-of-session checklist for the Weirwood Network project. Do each step 
    ```
    # SESSION <N+1>
    ━━━ HANDOFF — SINGLE-SESSION TASK ━━━
-   Model: {model family — Haiku | Sonnet | Opus | Fable; name a version only if the task depends on it} — {one-line reason}
+   Model: {model family — Haiku | Sonnet | Opus; name a version only if the task depends on it. Never recommend Fable unless Matt approved it for this task} — {one-line reason}
    Usage (est): {plan-form usage line, or "not estimated (n=0)"}
    In a fresh Claude Code session, paste:
    ---
